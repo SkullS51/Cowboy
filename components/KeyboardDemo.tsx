@@ -44,6 +44,8 @@ const KeyboardDemo: React.FC = () => {
     setInputText(e.target.value);
   };
 
+  const isEmpty = inputText.trim().length === 0;
+
   return (
     <div className="w-full max-w-4xl mx-auto p-4 animate-fade-in">
       <div className="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden shadow-2xl">
@@ -129,11 +131,13 @@ const KeyboardDemo: React.FC = () => {
                         }`}
                     />
                     <button 
-                        disabled={!!warning}
+                        disabled={!!warning || isEmpty}
                         className={`w-full py-2 rounded font-bold text-sm flex items-center justify-center gap-2 transition-all duration-200 ${
                           warning 
                             ? 'bg-gray-700 cursor-not-allowed text-gray-500 border border-gray-600' 
-                            : 'bg-brand-blue text-white hover:bg-blue-600'
+                            : isEmpty
+                                ? 'bg-brand-blue/50 text-white/50 cursor-not-allowed'
+                                : 'bg-brand-blue text-white hover:bg-blue-600'
                         }`}
                     >
                         {warning ? (
