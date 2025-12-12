@@ -113,8 +113,8 @@ const KeyboardDemo: React.FC = () => {
               <div className={`bg-gray-800 p-3 transition-colors duration-300 ${warning ? 'bg-brand-red/20 border-t-2 border-brand-red' : 'border-t border-gray-700'}`}>
                 <div className="flex flex-col gap-2">
                     {warning && (
-                        <span className="text-xs text-brand-red font-bold text-center block">
-                           STOP: Unencrypted Connection
+                        <span className="text-xs text-brand-red font-bold text-center block animate-pulse">
+                           STOP: Unencrypted Connection - KEYBOARD LOCKED
                         </span>
                     )}
                     <textarea 
@@ -122,13 +122,27 @@ const KeyboardDemo: React.FC = () => {
                         value={inputText}
                         onChange={handleType}
                         placeholder="Type here..."
-                        className="w-full bg-gray-900 text-white text-sm p-2 rounded border border-gray-600 focus:outline-none resize-none h-16"
+                        className={`w-full bg-gray-900 text-white text-sm p-2 rounded border focus:outline-none resize-none h-16 transition-all duration-200 ${
+                          warning 
+                            ? 'border-brand-red ring-2 ring-brand-red/50' 
+                            : 'border-gray-600 focus:border-brand-green'
+                        }`}
                     />
                     <button 
                         disabled={!!warning}
-                        className={`w-full py-2 rounded font-bold text-sm ${warning ? 'bg-gray-600 cursor-not-allowed text-gray-400' : 'bg-brand-blue text-white'}`}
+                        className={`w-full py-2 rounded font-bold text-sm flex items-center justify-center gap-2 transition-all duration-200 ${
+                          warning 
+                            ? 'bg-gray-700 cursor-not-allowed text-gray-500 border border-gray-600' 
+                            : 'bg-brand-blue text-white hover:bg-blue-600'
+                        }`}
                     >
-                        SEND
+                        {warning ? (
+                          <>
+                            <Lock className="w-4 h-4" /> LOCKED
+                          </>
+                        ) : (
+                          'SEND'
+                        )}
                     </button>
                 </div>
               </div>
