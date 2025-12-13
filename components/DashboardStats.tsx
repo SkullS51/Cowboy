@@ -68,8 +68,8 @@ const DashboardStats: React.FC = () => {
       </div>
 
       {/* Charts Row */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 h-96">
-        <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg flex flex-col">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 h-[500px] lg:h-96">
+        <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg flex flex-col min-h-[300px]">
             <h3 className="text-white font-bold mb-4">Weekly Threat Activity</h3>
             <div className="flex-1 w-full min-h-0">
                 <ResponsiveContainer width="100%" height="100%">
@@ -86,7 +86,7 @@ const DashboardStats: React.FC = () => {
             </div>
         </div>
 
-        <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg flex flex-col">
+        <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg flex flex-col min-h-[300px]">
             <h3 className="text-white font-bold mb-4">Manual Lookups</h3>
             <div className="flex-1 w-full min-h-0">
                 <ResponsiveContainer width="100%" height="100%">
