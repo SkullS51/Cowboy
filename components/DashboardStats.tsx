@@ -68,11 +68,11 @@ const DashboardStats: React.FC = () => {
       </div>
 
       {/* Charts Row */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 h-[500px] lg:h-96">
-        <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg flex flex-col min-h-[300px]">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 min-h-[400px]">
+        <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg flex flex-col min-h-[350px]">
             <h3 className="text-white font-bold mb-4">Weekly Threat Activity</h3>
             <div className="flex-1 w-full min-h-0">
-                <ResponsiveContainer width="100%" height="100%">
+                <ResponsiveContainer width="100%" height="100%" minHeight={250}>
                     <BarChart data={data}>
                         <XAxis dataKey="name" stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} />
                         <YAxis stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} />
@@ -86,10 +86,10 @@ const DashboardStats: React.FC = () => {
             </div>
         </div>
 
-        <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg flex flex-col min-h-[300px]">
+        <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg flex flex-col min-h-[350px]">
             <h3 className="text-white font-bold mb-4">Manual Lookups</h3>
             <div className="flex-1 w-full min-h-0">
-                <ResponsiveContainer width="100%" height="100%">
+                <ResponsiveContainer width="100%" height="100%" minHeight={250}>
                     <LineChart data={data}>
                         <CartesianGrid strokeDasharray="3 3" stroke="#334155" vertical={false} />
                         <XAxis dataKey="name" stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} />

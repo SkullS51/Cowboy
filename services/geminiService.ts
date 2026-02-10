@@ -15,7 +15,7 @@ export const analyzeThreatWithGemini = async (input: string, type: 'URL' | 'PHON
     Provide a risk assessment (Safe, Suspicious, Dangerous) and a brief explanation why.`;
     
     const response: GenerateContentResponse = await ai.models.generateContent({
-      model: 'gemini-2.5-flash',
+      model: 'gemini-3-flash-preview',
       contents: prompt,
       config: {
         systemInstruction: SYSTEM_INSTRUCTION,
@@ -25,24 +25,24 @@ export const analyzeThreatWithGemini = async (input: string, type: 'URL' | 'PHON
     return response.text || "Could not analyze threat at this time.";
   } catch (error) {
     console.error("Gemini Analysis Error:", error);
-    return "Error contacting security intelligence server.";
+    return "Error contacting security intelligence server. Please check your API key permissions.";
   }
 };
 
 export const chatWithSecurityAdvisor = async (message: string, history: {role: string, parts: {text: string}[]}[]): Promise<string> => {
   try {
     const chat = ai.chats.create({
-      model: 'gemini-2.5-flash',
+      model: 'gemini-3-flash-preview',
       config: {
         systemInstruction: SYSTEM_INSTRUCTION,
       },
-      history: history // Pass previous context if maintained
+      history: history
     });
 
     const response: GenerateContentResponse = await chat.sendMessage({ message });
     return response.text || "No response received.";
   } catch (error) {
     console.error("Gemini Chat Error:", error);
-    return "Connection to Security Advisor interrupted.";
+    return "Connection to Security Advisor interrupted. Ensure your API project has permissions for Gemini 3 models.";
   }
 };
