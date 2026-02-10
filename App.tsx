@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { LayoutDashboard, Keyboard, Search, Bot, Menu, X, Shield } from 'lucide-react';
+import { Analytics } from '@vercel/analytics/react';
 import { AppView } from './types';
 import DashboardStats from './components/DashboardStats';
 import KeyboardDemo from './components/KeyboardDemo';
@@ -97,6 +98,7 @@ const App: React.FC = () => {
             {currentView === AppView.AI_ADVISOR && <AIAdvisor />}
          </div>
       </main>
+      <Analytics />
     </div>
   );
 };
